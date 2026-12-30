@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Daily Expense Tracker · Interactive preview</title>
+  <link rel="icon" href="brand.png">
+  <style>
+    @font-face { font-family: Inter; src: url("assets/assets/fonts/Inter.ttf") format("truetype"); font-weight:100 900; font-display:swap }
+    :root { font: 15px/1.55 Inter, system-ui, sans-serif; color: #162329; background:#f3f6f6; --teal: #006d64; --width:390px }
+    * { box-sizing:border-box }
+    body,h1,p { margin:0 }
+    body { min-height:100vh; min-height:100dvh; display:grid; align-items:center }
+    main { display:grid; grid-template-columns:minmax(320px,374px) 446px; justify-content:center; align-items:center; gap:clamp(36px,8vw,132px); padding:24px 28px }
+    .info { display:grid; gap:30px }
+    .badge, .actions, .view, .modes { display:flex; align-items:center }
+    .badge { gap:13px; color:var(--teal); font-size:13px; font-weight:650 }
+    .badge img { width:44px; height:44px; border-radius:13px }
+    h1 { font-size:clamp(42px,4.8vw,54px); line-height:1.06; letter-spacing:-.053em; font-weight:710; margin:19px 0 14px }
+    p { color:#52636a; text-wrap:pretty }
+    button { color:inherit; font:inherit; cursor:pointer; border:none; border-radius:13px; font-weight:610; background:white; transition:background .15s; white-space:nowrap }
+    button:focus-visible,iframe:focus-visible { outline:3px solid #1a958e; outline-offset:3px }
+    .actions { gap:10px }
+    .actions button { padding:0 19px; height:48px; font-size:14px; border:1px solid #dbe3e3; display:inline-flex; align-items:center; justify-content:center; gap:8px }
+    .actions button:hover { background:#e8f0ef }
+    .actions #reset { color:white; background:var(--teal); border-color:transparent }
+    .actions #reset:hover { background:#075452 }
+    .guide { display:grid; gap:17px }
+    .item { display:grid; grid-template-columns:24px auto; gap:12px; font-size:14px }
+    strong { font-weight:620 }
+    .item svg { color:var(--teal); margin-top:2px }
+    svg { display:block; width:20px; height:20px; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.8 }
+    .view { gap:16px; justify-content:space-between; margin-bottom:14px; color:#52636a; font-size:13px; font-weight:550 }
+    .modes { gap:3px; border-radius:11px; background:#e3eaea; padding:4px }
+    .modes button { font-size:13px; height:33px; min-width:55px; padding:0 12px; border-radius:8px; color:#456064; background:transparent }
+    .modes button:hover { background:#ffffff80 }
+    .modes button[aria-pressed=true] { color:var(--teal); background:white; box-shadow:0 1px 3px #06262916 }
+    small { display:block; font-size:12px; color:#5a6c70; line-height:1.6 }
+    .frame { justify-self:center; width:var(--width); height:min(844px,calc(100vh - 64px)); height:min(844px,calc(100dvh - 64px)); min-height:535px; box-sizing:content-box; background:white; border:8px solid #162329; border-radius:37px; overflow:hidden; box-shadow:0 32px 65px -28px #1c474842,0 6px 22px -12px #112d2e38 }
+    iframe { width:100%; height:100%; border:0; display:block }
+    #offline { display:none }
+    @media(max-height:745px) and (min-width:901px) {
+      .info { gap:18px }
+      .guide { gap:12px }
+      h1 { font-size:40px; margin:11px 0 }
+    }
+    @media(max-width:900px) {
+      main { grid-template-columns:100%; grid-template-rows:auto 1fr; height:100vh; height:100dvh; padding:0; gap:0; align-items:stretch }
+      .info { display:flex; align-items:center; justify-content:space-between; padding:8px 14px; gap:8px; border-bottom:1px solid #dae2e3; padding-top:max(8px,env(safe-area-inset-top)) }
+      .badge { font-size:12px; gap:7px }
+      .badge img { width:28px; height:28px; border-radius:8px }
+      .actions { gap:6px }
+      .actions button { padding:0 12px; height:40px; font-size:13px; border-radius:10px; gap:6px }
+      .actions svg, .long, .guide, .settings, h1, .intro { display:none }
+      .frame { width:min(100%,480px); height:100%; min-height:0; border:none; border-radius:0; box-shadow:none; padding-bottom:env(safe-area-inset-bottom) }
+    }
+    @media(max-width:370px) {
+      .badge img { display:none }
+      .actions button { font-size:12px; padding:0 9px }
+      .info { padding-inline:10px }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <section class="info">
+    <div>
+      <div class="badge"><img src="brand.png" alt=""><span><span class="long">Interactive preview</span><span id="compact"></span></span></div>
+      <h1>Daily Expense Tracker</h1>
+      <p class="intro" id="intro">Explore a sample ledger from 23 December 2026, or start with a blank one.</p>
+    </div>
+    <div class="actions">
+      <button id="reset" title="Discard changes and reload the sample ledger"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>Reset demo</button>
+      <button id="empty" title="Discard changes and try onboarding">Start empty</button>
+    </div>
+    <section aria-label="Things to try" class="guide">
+      <div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><strong>Log an expense</strong><p>Use the plus button to add ₹150 for lunch. Check your remaining budget on Home.</p></div></div>
+      <div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg><div><strong>Make a partial payment</strong><p>Open Rohan Mehta’s ₹2,000 entry. Record ₹500 and check the updated balance.</p></div></div>
+      <div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg><div><strong>Try dark mode</strong><p>Open Profile, then choose Appearance.</p></div></div>
+    </section>
+    <div class="settings">
+      <div class="view">Phone width in pixels
+        <div class="modes" role="group" aria-label="Phone width in pixels">
+          <button aria-pressed="false">340</button><button aria-pressed="true">390</button><button aria-pressed="false">430</button>
+        </div>
+      </div>
+      <small>Use sample data only. Reloading or switching ledgers clears your changes. Biometrics require a mobile device.</small>
+    </div>
+  </section>
+  <section class="frame">
+    <iframe src="app.html" title="Daily Expense Tracker app"></iframe>
+    <p id="offline">Open the preview using the launcher included with the download.</p>
+  </section>
+</main>
+<script>
+  const app = document.querySelector('iframe')
+  const compact = document.querySelector('#compact')
+  const narrow = matchMedia('(max-width:900px)')
+  function setCaption() { compact.textContent = narrow.matches ? 'Demo only' : '' }
+  setCaption()
+  narrow.addEventListener('change', setCaption)
+  function start(blank) {
+    app.src = blank ? 'app.html?start=empty' : 'app.html'
+    document.querySelector('#intro').textContent = blank
+      ? 'Choose a sample name to try onboarding. Reset the demo to bring back the example entries.'
+      : 'Explore a sample ledger from 23 December 2026, or start with a blank one.'
+    app.focus()
+  }
+  document.querySelector('#reset').onclick = () => start(false)
+  document.querySelector('#empty').onclick = () => start(true)
+  const widths = document.querySelectorAll('.modes button')
+  widths.forEach(button => button.onclick = () => {
+    document.documentElement.style.setProperty('--width',button.textContent+'px')
+    widths.forEach(item => item.setAttribute('aria-pressed', String(button===item)))
+  })
+  if (location.protocol === 'file:') {
+    app.remove()
+    document.querySelector('#offline').style.cssText='display:block;padding:30px'
+    document.querySelectorAll('button').forEach(b=>b.disabled=true)
+  }
+</script>
+</body>
+</html>

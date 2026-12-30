@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Expense Tracker</title>
+  <link rel="icon" href="brand.png">
+  <style>
+    body { margin:0; background:#f6f8f9; font:15px system-ui; color:#075452 }
+    #load { position:fixed; inset:0; display:grid; place-content:center; justify-items:center; gap:18px }
+    img { border-radius:18px }
+  </style>
+</head>
+<body>
+  <div id="load" role="status"><img src="brand.png" width="68" height="68" alt="">Opening the tracker…</div>
+  <script>
+    window.addEventListener('flutter-first-frame', () => document.getElementById('load')?.remove())
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

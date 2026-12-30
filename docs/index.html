@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Expense Tracker · Screen guide</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><img src="screens/brand.png" alt="">Daily Expense Tracker<span>FLUTTER &nbsp; / &nbsp; ANDROID + iOS</span></div>
+<h1>Screen guide</h1>
+<p>Follow a purchase from entry to report, or track money owed through to settlement. Explore 33 views in light and dark mode.</p>
+<a class="resource" id="library" href="system.html">Explore the design system <span aria-hidden="true">→</span></a>
+</div></header>
+<main class="wrap">
+<div class="tools">
+<nav aria-label="Screen groups" class="groups" id="groups"></nav>
+<div role="group" aria-label="Appearance" class="switch">
+<button id="light" aria-pressed="true">Light</button>
+<button id="dark" aria-pressed="false">Dark</button>
+</div>
+</div>
+<div id="gallery"></div>
+<noscript>Enable JavaScript to browse the gallery, or open the PNG files in the screens folder.</noscript>
+</main>
+<footer class="wrap">Rendered from Flutter with sample data. Select a screen to enlarge it. Use the arrow keys to move between screens and Esc to close.</footer>
+<dialog aria-labelledby="title" id="dialog">
+<button id="close" aria-label="Close preview">Close</button>
+<div class="dialog-in">
+<img alt="" id="large">
+<div><div id="position"></div><h2 id="title"></h2><p id="caption"></p>
+<div class="nav"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+</div></div></dialog>
+<script>
+const screens = [
+['Main screens','home','Home','Compare the month’s spending with the budget. Tap a total to see its entries or open a recent transaction.'],
+['Main screens','transactions','Transactions','Browse entries by date. Switch between all entries, spending, money to pay and money to receive.'],
+['Main screens','add','New expense','Enter a rupee amount and choose a category. Only expenses reduce the monthly budget.'],
+['Main screens','reports','Expense report','Follow monthly spending across the year. Use the category breakdown to see where the money went.'],
+['Main screens','profile','Profile','Manage identity, appearance, access and local backups. App information and policies are grouped below.'],
+['Entry & search','pay','New payable','Name the person you owe. Save the original amount so later payments can be reconciled against it.'],
+['Entry & search','receive','New receivable','Identify the person who owes you money. The new balance appears under To Receive.'],
+['Entry & search','validation','Form validation','The Other category needs a reason. Inline messages identify what to complete before saving.'],
+['Entry & search','search','Search','Narrow the list using a person, description or category. Clear the search to see the full filtered list.'],
+['Entry & search','filter','Filters and sorting','Combine a date range, type, category and status. Sort by date or amount and apply the selection.'],
+['Entry & search','empty','Empty list','A fresh ledger has no sample entries. Start with the central add action to record the first transaction.'],
+['Entry & search','expense','Expense details','Review the saved category, description, amount and timestamp before editing or removing a purchase.'],
+['Entry & search','edit','Edit a transaction','Adjust saved details. A revised debt must still cover the amount already paid or collected.'],
+['Entry & search','delete','Confirm deletion','Review the transaction before removing it and its settlement history. Cancel to preserve the record.'],
+['Settlements','payable','Payable details','Compare the original debt with payments so far. The remaining balance determines the maximum next payment.'],
+['Settlements','payment','Record a payment','Enter a partial or full amount, confirm the date and add an optional note. Payments update the debt without consuming the expense budget.'],
+['Settlements','details','Receivable details','Check the person, balance and collection history. Use the remaining balance to decide how much to record.'],
+['Settlements','collection','Record a collection','Record the amount received and its date. Collecting the remaining amount closes the entry.'],
+['Settlements','pay-report','To Pay report','Review outgoing obligations for the selected month. Compare when debts were opened with when payments were recorded.'],
+['Settlements','receive-report','To Receive report','Switch to collections to see money received during the month, including payments against earlier entries.'],
+['Setup & access','splash','Launch','The wallet mark appears while the app opens local storage and checks whether an unlock is required.'],
+['Setup & access','onboarding','Welcome','Enter a name to start with an empty ledger, or restore a previously exported backup.'],
+['Setup & access','name','Edit name','Change the display name used in the dashboard greeting and profile.'],
+['Setup & access','budget','Monthly budget','Choose a spending limit for the selected month. The dashboard compares it with that month’s expenses.'],
+['Setup & access','theme','Appearance','Follow the system setting or select a light or dark interface explicitly.'],
+['Setup & access','pin','Set a PIN','Choose and confirm a six-digit PIN before enabling the app lock.'],
+['Setup & access','verify','Unlock','Enter the PIN to return to the ledger. The lock covers the current screen when the app requires verification.'],
+['Setup & access','biometric','Biometric unlock','Enable device authentication after setting a PIN. Keep the PIN available as a fallback.'],
+['Backup','export','Export backup','Save a JSON copy for restoring the ledger. Keep it in a private location because the exported file contains readable financial data.'],
+['Backup','csv','Export CSV','Create a spreadsheet copy for review. Use a JSON backup when moving the ledger to another device.'],
+['Backup','import','Confirm restore','Check the incoming backup before replacing local data. Export the current ledger first if you need to keep it.'],
+['Backup','success','Restore complete','A confirmation acknowledges the restore. Check the resulting balances on Home.'],
+['Backup','error','Invalid backup','A file that fails validation leaves current entries intact. Retry with a valid JSON export.']
+];
+const byId = id => document.getElementById(id);
+let group='All', theme=new URLSearchParams(location.search).get('theme')==='dark'?'dark':'light', index=0, visible=[];
+const dialog=byId('dialog');
+const path = key => 'screens/'+theme+'-'+key+'.png';
+for (const name of ['All', ...new Set(screens.map(s=>s[0]))]) {
+ const button=document.createElement('button');
+ button.textContent=name;
+ button.onclick=()=>{group=name;render()};
+ byId('groups').append(button);
+}
+function render(){
+ byId('library').href='system.html?theme='+theme;
+ for(const b of byId('groups').children) b.setAttribute('aria-pressed',b.textContent===group);
+ for(const t of ['light','dark']) byId(t).setAttribute('aria-pressed',t===theme);
+ document.documentElement.toggleAttribute('data-dark',theme==='dark');
+ visible=screens.filter(s=>group==='All'||s[0]===group);
+ const gallery=byId('gallery');
+ gallery.replaceChildren();
+ visible.forEach((s,i)=>{
+  const [,key,title,description]=s;
+  const article=document.createElement('article');
+  article.innerHTML='<button class="shot" aria-label="Enlarge '+title+'"><img loading="'+(i<4?'eager':'lazy')+'" src="'+path(key)+'" alt="'+title+' in '+theme+' mode"></button><div class="row"><span class="number">'+String(screens.indexOf(s)+1).padStart(2,'0')+'</span><h2>'+title+'</h2></div><p>'+description+'</p>';
+  article.firstChild.onclick=()=>{preview(i);dialog.showModal()};
+  gallery.append(article);
+ });
+}
+function preview(i){
+ index=(i+visible.length)%visible.length;
+ const [section,key,title,description]=visible[index];
+ byId('large').src=path(key);
+ byId('large').alt=title+' in '+theme+' mode';
+ byId('title').textContent=title;
+ byId('caption').textContent=description;
+ byId('position').textContent=section+' · '+(index+1)+' / '+visible.length;
+}
+for(const t of ['light','dark']) byId(t).onclick=()=>{theme=t;render()};
+byId('close').onclick=()=>dialog.close();
+byId('prev').onclick=()=>preview(index-1);
+byId('next').onclick=()=>preview(index+1);
+dialog.onkeydown=e=>{if(e.key==='ArrowLeft')preview(index-1);if(e.key==='ArrowRight')preview(index+1)};
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+render();
+const requested=visible.findIndex(s=>s[1]===location.hash.slice(1));
+if(requested>=0){preview(requested);dialog.showModal()}
+</script>
+</body></html>

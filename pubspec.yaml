@@ -1,0 +1,27 @@
+name: daily_expense_tracker
+description: A personal, offline rupee expense and settlement tracker.
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: '>=3.9.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  intl: ^0.20.2
+  lucide_icons_flutter: ^3.1.0
+  path_provider: ^2.1.5
+  flutter_secure_storage: ^10.0.0
+  cryptography: ^2.7.0
+  local_auth: ^3.0.0
+  file_picker: ^10.3.3
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter.ttf

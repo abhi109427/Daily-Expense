@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Expense Tracker · Design system</title>
+<link href="shared.css" rel="stylesheet">
+<style>
+.wrap{max-width:1290px}
+.jump a{color:var(--soft);text-decoration:none;font:600 14px Inter,system-ui,sans-serif;padding:11px 16px;border-radius:12px}
+.jump a:hover,.jump a.active{color:var(--accent);background:var(--hover)}
+.jump a.active{color:var(--paper);background:var(--text)}
+section{scroll-margin:24px;margin:0 0 60px}
+section>h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+section>p{color:var(--soft);max-width:710px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sample,.flow,.spec{background:var(--card);border-radius:20px;border:1px solid var(--stroke);overflow:hidden}
+.sample{display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:border-color .15s}
+.sample:hover,.step:hover{border-color:var(--accent)}
+.frame{display:grid;place-items:center;flex:1;padding:24px 16px;min-height:154px;background:radial-gradient(circle at 1px 1px,var(--stroke) 1px,transparent 1.2px) 0 0/17px 17px,var(--paper)}
+.crop{width:100%;overflow:hidden;position:relative}
+.crop img{position:absolute;display:block;max-width:none}
+.copy{border-top:1px solid var(--stroke);padding:18px 20px 20px}
+h3{margin:0;font-size:17px;letter-spacing:-.025em;font-weight:660}
+.copy p,.flow p,.spec p{font-size:14px;color:var(--soft);margin:6px 0 12px;line-height:1.58}
+.copy div{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:650;color:var(--accent)}
+code{font:500 12px/1.4 ui-monospace,monospace;color:var(--soft)}
+.flow,.spec{padding:22px 24px}
+.flow{display:grid;grid-template-columns:minmax(210px,1fr) 2fr;gap:28px;align-items:center;margin-bottom:12px}
+.flow p{margin-bottom:0}
+.steps{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--soft)}
+.step{display:inline-block;padding:9px 14px;font-size:14px;font-weight:620;letter-spacing:-.01em;color:var(--text);background:var(--paper);border:1px solid var(--stroke);border-radius:12px;text-decoration:none}
+.step:last-child{color:var(--accent);background:var(--hover)}
+.colors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:24px 0}
+.swatch{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.swatch i{display:block;height:80px;border-radius:14px;box-shadow:inset 0 0 0 1px #80808030;margin-bottom:5px}
+.spec{min-width:0}
+.spec h3{margin-bottom:16px}
+.spec p:last-child{margin-bottom:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.measure{display:grid;align-items:center;grid-template-columns:74px 1fr 48px;gap:8px;font-size:14px;min-height:32px}
+.measure b{display:block;background:var(--accent);height:10px;border-radius:3px}
+.type{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:13px 0;gap:6px;border-top:1px solid var(--stroke);font-variant-numeric:tabular-nums}
+@media(max-width:1060px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.colors{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.pair,.flow{grid-template-columns:1fr;gap:16px}.colors{grid-template-columns:repeat(3,minmax(0,1fr))}.jump a{padding:10px 12px;font-size:13px}.spec,.flow{padding:18px}.tools{margin:20px 0}}
+@media(max-width:660px){.grid{grid-template-columns:1fr}.jump{gap:1px}.jump a{padding:10px 7px}.swatch{font-size:13px}.frame{min-height:128px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><img src="screens/brand.png" alt="">Daily Expense Tracker<span>FLUTTER &nbsp; / &nbsp; ANDROID + iOS</span></div>
+<h1>Design system</h1>
+<p>Inspect the widgets, follow a task through the app and compare the color roles in light and dark mode.</p>
+<a class="resource" id="guide" href="index.html">Browse all 33 screens <span aria-hidden="true">→</span></a>
+</div></header>
+<main class="wrap">
+<div class="tools">
+<nav aria-label="Design system" class="groups jump">
+<a href="#components">Components</a><a href="#flows">Navigation</a><a href="#tokens">Foundations</a>
+</nav>
+<div role="group" aria-label="Appearance" class="switch"><button id="light" aria-pressed="true">Light</button><button id="dark" aria-pressed="false">Dark</button></div>
+</div>
+<section id="components">
+<h2>Component library</h2>
+<p>Each example comes from a Flutter render at a width of 390 logical pixels. Select a widget to see the full screen and its interaction notes.</p>
+<div id="widgets" class="grid"></div>
+</section>
+<section id="flows">
+<h2>Navigation and states</h2>
+<p>The bottom bar keeps four destinations in reach. The center action opens a new entry. Follow the steps below to inspect each screen.</p>
+<div id="paths"></div>
+</section>
+<section id="tokens">
+<h2>Foundations</h2>
+<p>Theme roles, text styles and layout values come from <code>lib/design/tokens.dart</code>. Amounts use tabular figures for easy comparison across rows.</p>
+<div class="colors" id="swatches"></div>
+<div class="pair">
+<article class="spec"><h3>Inter type scale</h3><p>Each example lists the size in logical pixels, weight and line height multiplier.</p><div id="types"></div></article>
+<article class="spec"><h3>Spacing</h3><div id="spaces"></div>
+<h3 style="margin-top:24px">Corners and depth</h3>
+<p>Icon tiles use a 12 px radius. Fields use 14 px, cards 18 px and the budget card 22 px. The floating action has a soft teal shadow with 13% opacity, 14 px blur and a 5 px vertical offset.</p>
+<h3 style="margin-top:22px">Small phones and larger text</h3>
+<p>Below 360 logical pixels the page inset falls from 20 to 14. Compact layouts also account for text scale, so larger labels have room to wrap.</p></article>
+</div>
+</section>
+</main>
+<footer class="wrap">Daily Expense Tracker &nbsp; / &nbsp; Material 3 &nbsp; · &nbsp; Inter &nbsp; · &nbsp; Lucide</footer>
+<script src="components.js"></script>
+<script>
+const samples=[
+ ['budget','Monthly budget','BudgetCard','Compare spending to the limit. Only expenses reduce the remaining budget.'],
+ ['summary','Financial summary','SummaryCard','Use the label, icon and amount together to distinguish expenses from open balances.'],
+ ['transaction','Transaction row','TransactionTile','Tap the row to inspect the entry, its category and any settlement history.'],
+ ['search','Search bar','SearchInput','Search within the current transaction view. Clear the query to restore the list.'],
+ ['tabs','Transaction types','KindTabs','Switch between all entries, expenses, amounts to pay and amounts to receive.'],
+ ['status','Settlement status','StatusBadge','A text label keeps the settlement state readable independently of color.'],
+ ['amount','Rupee input','AmountField','Enter a positive amount with up to two decimal places. The rupee symbol stays visible.'],
+ ['field','Text field','Field','A visible label names the value. A person is required for money owed or due.'],
+ ['chips','Filter options','ChoiceChip','Keep the current selection distinct while refining the transaction list.'],
+ ['primary','Primary action','Primary','Use one clear verb to finish a task. Invalid entries keep their values for correction.'],
+ ['secondary','Secondary action','Secondary','Use an outlined control for supporting tasks, such as choosing a date range.'],
+ ['nav','Bottom navigation','Shell','The raised center button opens the entry form from any main destination.'],
+ ['categories','Category icons','CategoryGrid','Choose a category by name or icon. Other reveals a required reason field.'],
+ ['settlement','Settlement summary','SettlementSummary','Compare the original amount, the amount settled and the remaining balance.'],
+ ['chart','Monthly trend','ChartPanel','Review the year and pick a month to update the report details.'],
+ ['empty','Empty results','Empty','Explain why the list is empty and provide a way back to the ledger.'],
+ ['dialog','Delete confirmation','AlertDialog','Give the user a chance to cancel before removing the entry and its history.']
+];
+const flows = [
+ ['First launch','Enter a name or restore a backup. Set a monthly limit from Home.', ['splash','Launch'],['onboarding','Welcome'],['home','Home'],['budget','Set budget']],
+ ['Add an expense','From an empty ledger, use the center button and save the first entry. Only expenses reduce the available budget.', ['empty','Empty ledger'],['add','New expense'],['home','Home summary']],
+ ['Find a transaction','Open an expense from the list or narrow the results by filtering or searching.', ['transactions','Transactions'],['expense','Expense details'],['filter','Filters','or'],['search','Search','or']],
+ ['Manage an entry','Open a row to edit its details or confirm deletion. Deleting an entry also removes its settlement history.', ['transactions','Transactions'],['details','Receivable details'],['edit','Edit'],['delete','Delete dialog','or']],
+ ['Pay someone','Choose To Pay when creating the entry. Open it later to record a full or partial payment.', ['pay','To Pay'],['transactions','Transactions'],['payable','Payable details'],['payment','Record payment']],
+ ['Collect money','Use To Receive for money owed to you. Each collection reduces the open balance.', ['receive','To Receive'],['validation','Check fields'],['transactions','Transactions'],['details','Receivable details'],['collection','Record collection']],
+ ['Review monthly activity','Pick a month in Reports and switch between expenses, payments and collections.', ['reports','Expenses'],['pay-report','To Pay'],['receive-report','To Receive']],
+ ['Personalize the app','Open each setting from Profile to change your name, monthly limit or appearance.', ['profile','Profile'],['name','Name'],['budget','Budget','or'],['theme','Appearance','or']],
+ ['Protect access','Set and confirm a six-digit PIN. Optionally enable device authentication. The PIN remains available for unlocking.', ['profile','Profile'],['pin','Set PIN'],['biometric','Biometrics'],['verify','Unlock']],
+ ['Export data','Choose JSON for a restorable copy or CSV for a spreadsheet. Both formats contain readable financial information.', ['profile','Profile'],['export','Back up to JSON'],['csv','Export CSV','or']],
+ ['Restore a backup','Review the incoming data before replacing the ledger. Invalid backups leave existing entries intact.', ['profile','Profile'],['import','Review backup'],['success','Restored'],['error','Invalid file','or']]
+];
+const colors = [
+ ['Canvas','F6F8F9','101617'],['Card','FFFFFF','1A2224'],['Ink','162329','F3F7F7'],
+ ['Muted','607079','A3B2B7'],['Line','E4E9EB','303C3F'],['Accent','006D64','69E0CA'],
+ ['On accent','FFFFFF','00352F'],['Expense','BF483E','FF9990'],['To Pay','A3590D','F8BB6E'],
+ ['To Receive','087653','6CDBB0'],['Hero','075452','073F40'],['Mint','86EFCE','86EFCE']
+];
+const styles = [
+ ['₹11,500',30,700,1.2,-1],['Transactions',26,700,1.24,-.9],['Monthly budget',17,700,1.35,-.45],
+ ['Lunch with friends',15,500,1.4,-.22],['Save changes',14,600,1.38,-.18],['23 Dec 2026',12,500,1.42,-.08]
+];
+const el=id=>document.getElementById(id);
+el('types').innerHTML=styles.map(([label,size,weight,height,spacing])=>
+ '<div class="type"><span style="font-size:'+size+'px;font-weight:'+weight+';line-height:'+height+';letter-spacing:'+spacing+'px">'+label+'</span><code>'+size+' / '+weight+' / '+height+'</code></div>'
+).join('');
+el('spaces').innerHTML=Object.entries({xs:4,sm:8,md:12,lg:16,page:20,section:24,xl:32}).map(([label,value])=>
+ '<div class="measure">'+label+'<b style="width:'+value/32*100+'%"></b><code>'+value+' px</code></div>'
+).join('');
+function render(theme){
+ const dark=theme==='dark';
+ document.documentElement.toggleAttribute('data-dark',dark);
+ for(const mode of ['light','dark'])el(mode).setAttribute('aria-pressed',mode===theme);
+ const gallery='index.html?theme='+theme;
+ el('guide').href=gallery;
+ el('widgets').innerHTML=samples.map(([key,title,widget,note])=>{
+   const [screen,x,y,w,h]=regions[key];
+   return '<a class="sample" href="'+gallery+'#'+screen+'"><div class="frame"><div class="crop" style="max-width:'+w+'px;aspect-ratio:'+w+'/'+h+
+    '"><img src="screens/'+theme+'-'+screen+'.png" style="width:'+390/w*100+'%;left:'+-x/w*100+'%;top:'+-y/h*100+'%" alt=""></div></div>'+
+    '<div class="copy"><h3>'+title+'</h3><p>'+note+'</p><div><code>'+widget+'</code>View screen →</div></div></a>';
+ }).join('');
+ el('paths').innerHTML=flows.map(([title,note,...steps])=>
+  '<article class="flow"><div><h3>'+title+'</h3><p>'+note+'</p></div><div class="steps">'+
+   steps.map(([id,caption,separator],index)=>
+    (index===0?'':separator?'<span>'+separator+'</span>':'<span aria-hidden="true">→</span>')+
+    '<a class="step" href="'+gallery+'#'+id+'">'+caption+'</a>').join('')+'</div></article>'
+ ).join('');
+ el('swatches').innerHTML=colors.map(([role,day,night])=>{
+   const value='#'+(dark?night:day);
+   return '<div class="swatch"><i style="background:'+value+'"></i>'+role+'<code>'+value+'</code></div>';
+ }).join('');
+}
+function markSection(){
+ for(const link of document.querySelectorAll('.jump a')){
+   const selected=link.hash===(location.hash||'#components');
+   link.classList.toggle('active',selected);
+   if(selected)link.setAttribute('aria-current','location');
+   else link.removeAttribute('aria-current');
+ }
+}
+for(const mode of ['light','dark'])el(mode).onclick=()=>{
+ const url=new URL(location.href);
+ url.searchParams.set('theme',mode);
+ history.replaceState(null,'',url);
+ render(mode);
+};
+window.addEventListener('hashchange',markSection);
+render(new URLSearchParams(location.search).get('theme')==='dark'?'dark':'light');
+markSection();
+</script>
+</body></html>
