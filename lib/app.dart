@@ -217,7 +217,12 @@ class _ExpenseAppState extends State<ExpenseApp> with WidgetsBindingObserver {
               child: ExcludeFocus(excluding: t.locked, child: child!),
             ),
             if (t.locked)
-              PinScreen(unlock: true, onVerified: () => t.setLock(false)),
+              Overlay.wrap(
+                child: PinScreen(
+                  unlock: true,
+                  onVerified: () => t.setLock(false),
+                ),
+              ),
           ],
         ),
         home:

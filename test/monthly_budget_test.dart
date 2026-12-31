@@ -262,12 +262,21 @@ void main() {
   testWidgets('Setup waits for unlock and Later leaves the month unset', (
     tester,
   ) async {
-    final t = demo(data: const Ledger(name: 'Test'))..locked = true;
-    // The PIN screen is above the app navigator and needs a host tooltip overlay.
-    await tester.pumpWidget(MaterialApp(home: ExpenseApp(tracker: t)));
+    final device = MemoryDevice((
+      book: const Ledger(name: 'Test'),
+      prefs: const Preferences(pin: 'test-verifier', biometric: true),
+    ));
+    final t = Tracker(device: device, clock: () => now);
+    await tester.pumpWidget(ExpenseApp(tracker: t));
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog, skipOffstage: false), findsNothing);
-    t.setLock(false);
+    expect(find.byType(HomeScreen), findsNothing);
+    await tester.tap(find.text('1'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Delete digit'));
+    await tester.pumpAndSettle();
+    expect(t.locked, isTrue);
+    await tester.tap(find.byTooltip('Unlock with biometrics'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Later'));
     await tester.pumpAndSettle();
@@ -278,6 +287,9 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     final restarted = Tracker(device: t.device, clock: () => now);
     await tester.pumpWidget(ExpenseApp(tracker: restarted));
+    await tester.pumpAndSettle();
+    expect(restarted.locked, isTrue);
+    await tester.tap(find.byTooltip('Unlock with biometrics'));
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsNothing);
     expect(find.text('Set a budget'), findsOneWidget);

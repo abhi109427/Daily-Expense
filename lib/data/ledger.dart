@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:characters/characters.dart';
 import 'package:intl/intl.dart';
 
 enum Kind {
@@ -197,8 +198,8 @@ class Entry {
           !dayOf(created).isAfter(dayOf(now)),
     );
     require(
-      person.length <= 60 &&
-          description.length <= 160 &&
+      person.characters.length <= 60 &&
+          description.characters.length <= 160 &&
           (kind.debt
               ? person.trim().isNotEmpty
               : person.isEmpty && history.isEmpty),
@@ -209,7 +210,7 @@ class Entry {
       require(
         s.amount > 0 &&
             s.amount <= balance &&
-            s.note.length <= 160 &&
+            s.note.characters.length <= 160 &&
             !dayOf(s.date).isBefore(dayOf(created)) &&
             !dayOf(s.date).isAfter(dayOf(now)),
       );
@@ -326,7 +327,7 @@ class Ledger {
           j['currency'] == 'INR',
     );
     final String name = j['name'];
-    require(name.trim().isNotEmpty && name.length <= 40);
+    require(name.trim().isNotEmpty && name.characters.length <= 40);
     final budgets = Map<String, int>.from(j['budgets']);
     for (final item in budgets.entries) {
       require(

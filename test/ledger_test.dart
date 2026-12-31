@@ -28,6 +28,28 @@ void main() {
     }
   });
 
+  test('Profile names at the visible character limit survive reload', () {
+    final book = Ledger(name: 'કિ' * 40);
+    expect(Ledger.restore(book.export(), now).name, book.name);
+    expect(
+      () => Ledger.restore(book.rename('કિ' * 41).export(), now),
+      throwsFormatException,
+    );
+  });
+
+  test('People, descriptions and notes use the form character limits', () {
+    final entry = debt(name: 'કિ' * 60, reason: '🧾' * 160);
+    final updated = entry.record(Settlement(100, now, '🧾' * 160), now);
+    final data = const Ledger(name: 'Sam').put(updated, now);
+    expect(Ledger.restore(data.export(), now).export(), data.export());
+    expect(() => debt(name: 'કિ' * 61).validate(now), throwsFormatException);
+    expect(() => debt(reason: '🧾' * 161).validate(now), throwsFormatException);
+    expect(
+      () => entry.record(Settlement(100, now, '🧾' * 161), now),
+      throwsFormatException,
+    );
+  });
+
   test('Debts need a person and Other needs a reason', () {
     for (final kind in [Kind.pay, Kind.receive]) {
       expect(
