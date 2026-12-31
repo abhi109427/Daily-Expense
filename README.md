@@ -1,95 +1,222 @@
 # Daily Expense Tracker
 
-A Flutter app for personal expenses, money owed and money due. The ledger starts empty. Each amount is stored in integer paise and displayed in Indian rupees. A user can keep the app entirely on one phone.
+![Flutter SDK tested with 3.50.4](https://img.shields.io/badge/Flutter-3.50.4-02569B)
+![Dart SDK tested with 3.14.4](https://img.shields.io/badge/Dart-3.14.4-0175C2)
+`Android` · `iOS 15+` · `INR`
 
-[Open the illustrated screen guide](docs/index.html) in a browser. Use the group buttons to follow a flow, switch between light and dark, and select any screen to inspect it. The gallery uses Flutter renders with a sample ledger. To try the controls and enter transactions, use the interactive preview or the mobile app.
+Track everyday spending, money you owe and money owed to you in one offline ledger. Daily Expense Tracker stores records on your phone and lets you follow a debt from its first entry to its last payment. No account, API key or backend service is required.
 
-[Explore the design system](docs/system.html) to compare 17 components in both themes, follow 11 user flows and inspect color, typography and spacing values. Each example links to the corresponding full screen.
+## Table of contents
 
-## Interactive browser preview
+[Features](#features) · [Monthly budget](#monthly-budget) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [Browser preview](#browser-preview) · [Builds](#builds)
 
-Unzip `Daily-Expense-Tracker-Preview.zip` and open `Open Preview.command` on macOS. On any platform with Python 3.8 or newer, you can run `python3 preview.py` from the extracted folder. Leave the terminal open while using the preview. Press Control+C in the terminal to stop the local server.
+[Technology](#technology) · [Architecture](#architecture) · [Project structure](#project-structure) · [Storage and backups](#storage-and-backups) · [Privacy and limitations](#privacy-and-limitations) · [Testing](#testing) · [Contributing](#contributing) · [License](#license)
 
-The preview opens with example transactions dated relative to 23 December 2026. Try recording ₹500 against Rohan Mehta’s ₹2,000 balance, then check the remaining amount in Reports. Choose **Start empty** to try onboarding or **Reset demo** to restore the example ledger. Reloading clears changes. Use fictional data. The preview keeps data in memory and has no biometric access. Any files you explicitly export remain on your computer.
+## Features
 
-To rebuild the preview from this source tree, use the dedicated web entry point. The default `lib/main.dart` targets Android and iOS and uses device storage.
+On first launch, enter a display name or restore a JSON backup. Open **Home** for the selected month's summary and the five most recent transactions across months. Tap **+** to create an entry.
 
-```sh
-flutter pub get
-flutter build web --no-pub --no-web-resources-cdn --target tool/preview.dart --no-wasm-dry-run
-python3 tool/preview.py
-```
+| Entry type | Example | How it works |
+| --- | --- | --- |
+| **Expense** | ₹350 for lunch | Choose one of nine categories. **Other** requires a description. Expenses appear in spending totals and category reports. |
+| **To Pay** | A friend covered your ₹2,000 share of a trip | Enter their name. A ₹500 payment leaves ₹1,500 pending. Record the rest when paid. |
+| **To Receive** | You lent someone ₹1,200 | Record each collection against that person's entry. The status changes from pending to partially received and then received. |
 
-## Run locally
+- **Transactions** — Search by person, description, amount, category or type. Combine date, category, type and status filters, then sort by date or amount. Open an entry to edit or delete it.
+- **Payments and collections** — Review, correct or reverse individual installments. Each must fall between the original entry date and today and cannot exceed the outstanding amount. Deleting a debt also deletes its history.
+- **Reports** — Explore 12 months of trends, a category breakdown of expenses and pending balances by person. Debt summaries group entries by creation month. Switch the trend from **Original amounts** to **Payments** or **Collections** to see when money changed hands.
+- **Profile** — Edit your name, manage the current budget, choose light, dark or system appearance, configure App Lock and transfer data.
 
-The project was developed with Flutter 3.50.4 and Dart 3.14.4. Use the checked-in lockfile and a compatible Flutter SDK on your PATH.
+## Monthly budget
 
-```sh
+Each month has its own starting amount. After onboarding or unlocking, the app prompts for the current month's budget if it is unset. **Later** skips the prompt for that month. Set the amount from Home or Profile whenever you're ready.
+
+**Available budget = starting budget − To Pay payments + To Receive collections**
+
+Only recorded settlements change the available amount. Each installment counts in the month it happened, even if the debt began earlier. **Expenses are tracked separately.**
+
+| April activity | Available budget | April expenses |
+| --- | ---: | ---: |
+| Set the starting amount | ₹20,000 | ₹0 |
+| Add a ₹2,000 To Pay entry | ₹20,000 | ₹0 |
+| Pay ₹500 toward that entry | ₹19,500 | ₹0 |
+| Collect ₹1,000 on a March loan | ₹20,500 | ₹0 |
+| Record a ₹350 lunch expense | ₹20,500 | ₹350 |
+
+The usage meter divides payments by the starting amount plus collections. It shows zero when that sum is zero. Moving a payment to another month recalculates both months.
+
+## Screenshots
+
+These Flutter renders use the repository's sample ledger. Select an image to inspect it at full size.
+
+| Transactions | New expense | Record a payment |
+| :---: | :---: | :---: |
+| ![Transaction list and filters](docs/screens/light-transactions.png) | ![Expense form with nine categories](docs/screens/light-add.png) | ![Payment form and outstanding balance](docs/screens/light-payment.png) |
+| **Collection history** | **Reports** | **Profile** |
+| ![Receivable with a partial collection](docs/screens/dark-details.png) | ![Spending trend and category chart](docs/screens/dark-reports.png) | ![Appearance, security and data settings](docs/screens/dark-profile.png) |
+
+Open the [screen gallery](docs/index.html) or [design system](docs/system.html) locally in a browser to explore both themes. Some older captions use a previous budget calculation. The [monthly budget example](#monthly-budget) above follows the current code.
+
+## Quick start
+
+### Prerequisites
+
+- **Git and Flutter** — Put Flutter on your PATH. The badges show the SDK versions used for local analysis and tests. [pubspec.yaml](pubspec.yaml) allows Dart 3.9 through versions below 4.0. The committed [lockfile](pubspec.lock) requires Flutter 3.47.0 or later and Dart `>=3.14.0 <4.0.0`.
+- **Android** — Install the Android SDK and a compatible JDK, accept the SDK licenses and start an emulator or connect a phone. Android Studio can manage the SDK and emulator. The project targets Java 17. Gradle takes its SDK levels from Flutter. Flutter 3.50.4 uses minimum API 24 for this project.
+- **iOS** — Use macOS with full Xcode, iOS platform support and an iOS 15+ simulator or device. Runner uses Swift Package Manager. This checkout has no Podfile. For a physical iPhone, open `ios/Runner.xcworkspace`, choose your development team and set a unique bundle identifier under **Signing & Capabilities**.
+
+### Install and run
+
+```bash
+git clone https://github.com/abhi109427/Daily-Expense.git
+cd Daily-Expense
 flutter doctor -v
 flutter pub get
 flutter devices
 flutter run
 ```
 
-For Android, install the SDK and accept its licences through the usual Flutter setup. For iOS, use macOS with full Xcode, iOS platform support and an enabled Flutter iOS target. With iOS disabled, enable it with `flutter config --enable-ios` if desired. Select a team and a unique bundle identifier in the Runner target for device builds. Check Keychain Sharing and Face ID access on a real device.
+Choose the Android or iOS target when prompted. To select it explicitly, replace `DEVICE_ID` in `flutter run -d DEVICE_ID` with an identifier from `flutter devices`. The mobile entry point is [lib/main.dart](lib/main.dart).
 
-```sh
-dart analyze
-flutter test
-flutter test tool/render.dart
-flutter build apk --release --target-platform android-arm64
+## Browser preview
+
+After installing dependencies, use the dedicated web entry point and Python 3 to run a disposable demo.
+
+```bash
+flutter build web --no-pub --no-web-resources-cdn --target tool/preview.dart --no-wasm-dry-run
+python3 tool/preview.py
 ```
 
-The render test refreshes the gallery images and native launcher artwork. It uses the fixed clock and in-memory fixture in `test/fixture.dart`. It does not need a live account or write to the phone's ledger. The arm64 APK targets 64-bit ARM Android devices and uses the development signing key. Configure release signing and your own identifiers before distributing. Review the privacy and terms copy for your deployment.
+The local server opens a browser tab with sample data dated 23 December 2026. Choose **Start empty** to try onboarding or **Reset demo** to reload the sample. Refreshing clears changes. Biometrics are unavailable and exported files remain on disk. Use fictional data. Press Ctrl+C in the terminal to stop the server.
 
-## Using the app
+## Builds
 
-1. Enter your display name or restore a backup. Set a monthly budget from Home or Profile. Home subtracts only expenses in the selected month. The recent list shows the latest five entries across months.
-2. Use the central add action to record an expense, a payable or a receivable. Select one of nine categories. Other needs a reason. Payables and receivables require a person's name. Confirm the amount and date before saving.
-3. Open a Home total to view its matching transactions. Use search and filters to narrow by text, dates, type, category and settlement status. Sort by date or amount. Open a row to edit, delete or review its history.
-4. Open a debt to record a payment or collection. A partial settlement leaves the balance open. Clearing the balance completes it. Settlement history belongs to the original entry, so deleting that entry also removes its history.
-5. Use Reports to compare the last twelve months and inspect a month. Expense breakdowns group spending by category. Debt reports distinguish entries by creation date from cash received or paid by settlement date. A collection this month can relate to a much older receivable.
-6. Use Profile to manage appearance, name, budget, device access and data transfer. For a restorable copy, export JSON. CSV is for spreadsheet analysis. Import replaces the current ledger after validation and confirmation. Save an existing ledger first if you need to retain both.
+Run the command for your target from the project root.
 
-## Design system
-
-The brand uses a wallet and check mark. Teal identifies primary actions and selection. Text, icons and signs distinguish amounts even when colors are hard to tell apart. The add action sits at the center of the bottom navigation so it is reachable from any main page.
-
-| Role | Light | Dark |
+| Target | Command | Purpose |
 | --- | --- | --- |
-| Canvas | #F6F8F9 | #101617 |
-| Card | #FFFFFF | #1A2224 |
-| Main text | #162329 | #F3F7F7 |
-| Action | #006D64 | #69E0CA |
-| Expense | #BF483E | #FF9990 |
-| To pay | #A3590D | #F8BB6E |
-| To receive | #087653 | #6CDBB0 |
-| Budget panel | #075452 | #073F40 |
+| Android APK | `flutter build apk --release` | Installable Android package |
+| Android App Bundle | `flutter build appbundle --release` | Bundle for store distribution after configuring signing |
+| iOS Simulator | `flutter build ios --simulator --debug` | Local simulator app on macOS |
+| iOS device | `flutter build ios --release` | Device build with Xcode signing configured |
 
-Inter uses tabular figures for amounts. The hierarchy uses 30/700 for major amounts, 26/700 for page titles, 17/700 for sections, 15/500 for body copy, 14/600 for labels and 12/500 for supporting text. Values are logical pixels and font weights. The bundled Inter font includes its licence.
+The [Android release configuration](android/app/build.gradle.kts) uses a debug key. Configure your own release signing before publishing. An iOS simulator build cannot run on an iPhone. For distribution, configure Apple signing and archive Runner in Xcode.
 
-Spacing follows 4, 8, 12, 16, 20, 24 and 32 logical pixels. Page insets narrow from 20 to 14 below 360 logical pixels. Icon tiles, fields, cards and the budget panel use corner radii of 12, 14, 18 and 22. The floating action uses a soft teal shadow with 5 pixels of vertical offset and a 14 pixel blur. Lucide icons support the visual labels.
+## Technology
 
-## Implementation map
+Package versions below are the resolved versions in the lockfile.
 
-| Files under lib | Responsibility |
+| Technology | Purpose |
 | --- | --- |
-| main.dart, app.dart | Start the app, restore state, coordinate navigation, appearance and lifecycle locking. |
-| design/tokens.dart | Material 3 themes, type, semantic colors and layout values. |
-| design/components.dart | Shared surfaces, navigation elements, fields and transaction presentation. |
-| data/ledger.dart | Amounts, immutable entries, settlements, validation, filtering, serialization and calculations. |
-| data/device.dart | Device storage, authentication, backup file access and export. |
-| screens/home.dart, transactions.dart | Monthly summaries, recent activity, search and filters. |
-| screens/editor.dart, details.dart | Entry form, detail actions, settlement form and history. |
-| screens/reports.dart | Month selection, chart drawing and breakdowns. |
-| screens/profile.dart, access.dart | Preferences, data transfer, onboarding and access screens. |
+| Flutter and Dart | Mobile UI, lifecycle handling and ledger logic |
+| Material 3, `material_ui` 1.14.0, `lucide_icons_flutter` 3.1.25, Inter | Shared components, themes, icons and typography |
+| `ChangeNotifier`, `InheritedNotifier` | State changes and widget access to the tracker |
+| `Navigator`, `MaterialPageRoute` | Secondary screens and detail views |
+| Flutter `CustomPaint` | Trend and category charts drawn in the app |
+| `intl` 0.20.3, `characters` 1.4.1 | Currency and date formatting, Unicode-aware length checks |
+| Encrypted JSON file, `path_provider` 2.1.7 | Local persistence in the application support directory |
+| `cryptography` 2.9.0, `flutter_secure_storage` 10.3.4 | Snapshot encryption, PIN verification and key storage |
+| `local_auth` 3.0.4, `file_picker` 10.3.10 | Biometric prompts and file selection |
+| `flutter_test`, `flutter_lints` 6.0.0 | Unit and widget tests, static analysis rules |
 
-When adding a transaction field, update the model, validation and import compatibility first. Route edits through the same ledger operations as new entries. Update the editor, detail rows, search and CSV projection together. Add a fixture and a round-trip test. For a new screen, use the shared theme and components, allow scrolling above the keyboard and check both themes with larger type. Add the preview to the renderer and the screen guide.
+## Architecture
 
-## Data and device checks
+[ExpenseApp and Tracker](lib/app.dart) coordinate startup, tab selection, month changes and locking. Screens use shared components and request changes through the tracker. The [ledger](lib/data/ledger.dart) validates entries and produces updated data. On commit, the tracker waits for [Device](lib/data/device.dart) to save the snapshot before publishing the new state to widgets.
 
-The app encrypts the local snapshot using AES-GCM with the key in platform secure storage. A six-digit PIN and compatible device biometrics are optional access controls. PIN verification uses a salted PBKDF2 derivation. **Exported JSON and CSV files are readable by anyone with file access.** Choose a private destination and remove unneeded copies. Keep a backup before uninstalling or clearing application storage.
+```mermaid
+flowchart TD
+    UI[Flutter screens] -->|User actions| T[Tracker]
+    T -->|Notify listeners| UI
+    T --> L[Ledger and monthly calculations]
+    T -->|Load and save| D[Device]
+    D --> F[Encrypted ledger.v1]
+    D --> K[Platform secure storage]
+    D --> A[Biometrics and file picker]
+```
 
-Before release, exercise cold start, background lock, biometric cancellation and fallback, file selection, backup restoration and persistence after restart on physical Android and iOS devices. Check the smallest supported display, large accessibility text, both appearances and each platform keyboard. Widget tests use an in-memory device and cannot validate native permissions or hardware.
+The mobile app uses the device adapter directly. Tests and the web demo supply in-memory alternatives. The PIN screen has its own overlay above the app navigator so the unlock controls can display tooltips while the underlying app is hidden.
 
-# Daily-Expense
+## Project structure
+
+Selected paths from the [repository](https://github.com/abhi109427/Daily-Expense).
+
+```text
+Daily-Expense/
+├── android/             Android runner and Gradle configuration
+├── ios/                 Runner workspace, entitlements and artwork
+├── assets/fonts/        Inter and its font license
+├── docs/                HTML guides and screenshots
+├── lib/
+│   ├── main.dart        Mobile entry point
+│   ├── app.dart         Tracker, lifecycle and navigation
+│   ├── data/            ledger.dart and device.dart
+│   ├── design/          Theme tokens and shared widgets
+│   └── screens/         Home, editor, details, reports, profile and access
+├── test/                Tests and in-memory fixtures
+├── tool/                Preview, sample data and artwork renderer
+├── web/                 Browser preview host
+├── pubspec.yaml         Dependencies and fonts
+├── pubspec.lock         Resolved package versions
+└── README.md
+```
+
+## Storage and backups
+
+The app uses one encrypted file in the application support directory. On first launch, a missing `ledger.v1` initializes an empty ledger and default preferences. A save writes a temporary file, flushes it and renames it into place. There is no separate database server, table setup or migration command.
+
+The diagram shows the logical objects in the snapshot. Amounts are stored as integer paise to preserve exact values.
+
+```mermaid
+erDiagram
+    SNAPSHOT ||--|| LEDGER : contains
+    SNAPSHOT ||--|| PREFERENCES : contains
+    LEDGER ||--o{ ENTRY : stores
+    LEDGER ||--o{ MONTHLY_LIMIT : "keys by YYYY-MM"
+    ENTRY ||--o{ SETTLEMENT : records
+```
+
+The ledger holds a display name, a map of monthly starting amounts and a list of entries. Only debts have settlements. Pending balance is the original amount minus recorded installments. Profile names allow 40 visible characters, person names 60, and descriptions and settlement notes 160 each. Validation counts Unicode grapheme clusters so combined characters survive a backup round trip at the limit.
+
+| Profile action | Contents and behavior |
+| --- | --- |
+| **Export backup** | JSON containing the name, budgets, entries and settlement histories. Device lock preferences stay on the device. |
+| **Import backup** | Accepts the version 1 `daily-expense-tracker` format in INR. Files over 20,000,000 bytes are rejected. Review the validated data before confirming replacement. |
+| **Export CSV** | Spreadsheet rows for transactions and settlements, linked by ID. CSV cannot restore a ledger. |
+
+> [!WARNING]
+> Import replaces the current ledger. Export a JSON backup first if you want to keep the existing records. **Both JSON and CSV exports are unencrypted.** Store them privately.
+
+## Privacy and limitations
+
+- The mobile snapshot uses AES-256-GCM with its key in platform secure storage. The optional six-digit PIN uses a salted PBKDF2 verifier. Biometric checks run on supported devices with enrolled biometrics.
+- App Lock can activate immediately on pause or on return after 1, 5 or 15 minutes. The [Android manifest](android/app/src/main/AndroidManifest.xml) requests biometric access and disables Android backup.
+- The 12-month trend window does not delete older entries. There is no automatic one-year purge or built-in cloud synchronization. Back up your records before uninstalling, clearing storage or changing phones.
+- The app records INR transactions entered by the user. It cannot transfer money or verify bank balances.
+
+## Testing
+
+```bash
+flutter analyze
+flutter test
+```
+
+| Test file | Coverage |
+| --- | --- |
+| [ledger_test.dart](test/ledger_test.dart) | Amount validation, filters, settlement rules and Unicode backup round trips |
+| [monthly_budget_test.dart](test/monthly_budget_test.dart) | Rollover, deferral, payment corrections and the locked startup flow |
+| [collection_test.dart](test/collection_test.dart) | Partial collections, retries, duplicate taps, persistence and chart dates |
+| [widget_test.dart](test/widget_test.dart) | Dashboard totals, transaction navigation and search state |
+
+There is no dedicated integration test suite. On physical devices, check restart persistence, background locking, biometric cancellation, PIN fallback and file export and restore with sample data.
+
+**Optional artwork regeneration** — `flutter test tool/render.dart` overwrites gallery images, launcher icons and launch images. Review the resulting changes before committing.
+
+## Contributing
+
+Fork the repository, create a branch and make a focused change. Add regression tests for changed behavior, run the checks above and open a pull request describing the change and how you verified it. Include screenshots for visible changes.
+
+## License
+
+No license has been specified yet.
+
+The bundled Inter font has its own [SIL Open Font License](assets/fonts/OFL.txt).
