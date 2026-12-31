@@ -8,14 +8,36 @@ Track everyday spending, money you owe and money owed to you in one offline ledg
 
 ## Downloads
 
-| Platform | Test build | Installation |
-| --- | --- | --- |
-| Android | **[Download APK](https://github.com/abhi109427/Daily-Expense/releases/download/v1.0.0-preview-fee0674/Daily-Expense-Android.apk)** | Open the APK on your Android device. This build uses a development signing key. |
-| iOS Simulator on Mac | **[Download simulator ZIP](https://github.com/abhi109427/Daily-Expense/releases/download/v1.0.0-preview-fee0674/Daily-Expense-iOS-Simulator.zip)** | Unzip the file, start an iPhone simulator in Xcode and drag `Runner.app` onto it. |
+### 🤖 Android
 
-**Physical iPhone:** The simulator ZIP cannot be installed on an iPhone. No signed iPhone download is available. See [Quick start](#quick-start) to build with your Apple development team.
+**Production release: Coming Soon**
 
-[Release notes](https://github.com/abhi109427/Daily-Expense/releases/tag/v1.0.0-preview-fee0674) · [SHA-256 checksums](https://github.com/abhi109427/Daily-Expense/releases/download/v1.0.0-preview-fee0674/SHA256SUMS.txt)
+**[Download the latest Android test APK](https://github.com/abhi109427/Daily-Expense/releases/download/v1.0.0-preview-fee0674/Daily-Expense-Android.apk)**
+
+- **Version:** 1.0.0 (build 1) · Prerelease
+- **Published:** 31 December 2026
+- **File:** APK · 55.6 MB (55,596,522 bytes)
+- **Requires:** Android 7.0 (API 24) or later
+
+> [!CAUTION]
+> This preview is signed with an Android debug key. Use sample data only. For everyday use, wait for a production-signed release and download it only from this project's GitHub Releases.
+
+Open the APK on your device. Android may ask you to allow installation from the browser or file manager you used. You can revoke that permission after installation.
+
+[Release notes](https://github.com/abhi109427/Daily-Expense/releases/tag/v1.0.0-preview-fee0674) · [SHA-256 checksums](https://github.com/abhi109427/Daily-Expense/releases/download/v1.0.0-preview-fee0674/SHA256SUMS.txt) · [View all releases](https://github.com/abhi109427/Daily-Expense/releases)
+
+### 📱 iOS
+
+**iOS version: Coming Soon**
+
+No verified App Store listing or public TestFlight invitation is available here. Public releases require App Store approval. TestFlight supports beta testing, Custom Apps are for designated organizations, and Ad Hoc builds require registered devices.
+
+<details>
+<summary>Developers · iOS Simulator for Mac</summary>
+
+[Download the simulator ZIP](https://github.com/abhi109427/Daily-Expense/releases/download/v1.0.0-preview-fee0674/Daily-Expense-iOS-Simulator.zip). Unzip it, start an iPhone simulator in Xcode and drag `Runner.app` onto the simulator. This build cannot be installed on a physical iPhone.
+
+</details>
 
 ## Table of contents
 
