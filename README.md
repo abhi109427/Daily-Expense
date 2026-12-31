@@ -6,9 +6,20 @@
 
 Track everyday spending, money you owe and money owed to you in one offline ledger. Daily Expense Tracker stores records on your phone and lets you follow a debt from its first entry to its last payment. No account, API key or backend service is required.
 
+## Downloads
+
+| Platform | Test build | Installation |
+| --- | --- | --- |
+| Android | **[Download APK](https://github.com/abhi109427/Daily-Expense/releases/download/v1.0.0-preview-fee0674/Daily-Expense-Android.apk)** | Open the APK on your Android device. This build uses a development signing key. |
+| iOS Simulator on Mac | **[Download simulator ZIP](https://github.com/abhi109427/Daily-Expense/releases/download/v1.0.0-preview-fee0674/Daily-Expense-iOS-Simulator.zip)** | Unzip the file, start an iPhone simulator in Xcode and drag `Runner.app` onto it. |
+
+**Physical iPhone:** The simulator ZIP cannot be installed on an iPhone. No signed iPhone download is available. See [Quick start](#quick-start) to build with your Apple development team.
+
+[Release notes](https://github.com/abhi109427/Daily-Expense/releases/tag/v1.0.0-preview-fee0674) · [SHA-256 checksums](https://github.com/abhi109427/Daily-Expense/releases/download/v1.0.0-preview-fee0674/SHA256SUMS.txt)
+
 ## Table of contents
 
-[Features](#features) · [Monthly budget](#monthly-budget) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [Browser preview](#browser-preview) · [Builds](#builds)
+[Downloads](#downloads) · [Features](#features) · [Monthly budget](#monthly-budget) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [Browser preview](#browser-preview) · [Builds](#builds)
 
 [Technology](#technology) · [Architecture](#architecture) · [Project structure](#project-structure) · [Storage and backups](#storage-and-backups) · [Privacy and limitations](#privacy-and-limitations) · [Testing](#testing) · [Contributing](#contributing) · [License](#license)
 
