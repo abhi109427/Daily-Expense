@@ -91,3 +91,5 @@ When adding a transaction field, update the model, validation and import compati
 The app encrypts the local snapshot using AES-GCM with the key in platform secure storage. A six-digit PIN and compatible device biometrics are optional access controls. PIN verification uses a salted PBKDF2 derivation. **Exported JSON and CSV files are readable by anyone with file access.** Choose a private destination and remove unneeded copies. Keep a backup before uninstalling or clearing application storage.
 
 Before release, exercise cold start, background lock, biometric cancellation and fallback, file selection, backup restoration and persistence after restart on physical Android and iOS devices. Check the smallest supported display, large accessibility text, both appearances and each platform keyboard. Widget tests use an in-memory device and cannot validate native permissions or hardware.
+
+# Daily-Expense
